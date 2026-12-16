@@ -1,0 +1,11 @@
+# This season's robots (season page). Keep in step with robot-profiles/*.json in the season repo.
+"2026-2027":
+  - name: Green Bot
+    line: "Mecanum drive with goBILDA Pinpoint odometry. The students are adding a turret that keeps the launcher on the HIVE."
+    parts: "Drivetrain · Intake · Launcher · Turret (in progress)"
+  - name: Orange Bot
+    line: "The starter bot: a two-wheel tank drive, rebuilt in the same code layout as Green."
+    parts: "Drivetrain · Intake · Windmill feeder · Launcher"
+  - name: Mentor copies
+    line: "Mentor Green and Mentor Orange: the mentors' versions of each robot's code, where ideas get tried before students build them."
+    parts: "Both run in the simulator"

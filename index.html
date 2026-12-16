@@ -1,37 +1,95 @@
-<!doctype html>
-<html class="no-js" lang="">
+---
+layout: default
+description: "Partytime ^s, FIRST Tech Challenge team #14169: Berkeley County Walker Bots 4-H STEM in Martinsburg, West Virginia. Baby carrots growing into young engineers."
+---
+<section class="hero">
+  <div class="text">
+    <p class="eyebrow">FIRST Tech Challenge #14169 · Berkeley County 4-H STEM</p>
+    <h1>The Party&shy;time<span class="caret">^</span>s</h1>
+    <p class="h tagline">The announcers call us the Partytimes. <br>The caret is silent. The carrots are not.</p>
+    <p class="lede">Every fall a new crop of baby carrots joins the patch. By spring they are designing, coding and explaining robots to judges. By graduation they are young engineers.</p>
+    {% assign now = site.data.seasons | first %}
+    <div class="buttons">
+      <a class="btn primary" href="{{ now.page | relative_url }}">This season: {{ now.game }}</a>
+      <a class="btn" href="{{ '/alumni/' | relative_url }}">Where are they now?</a>
+    </div>
+  </div>
+  <div class="art">
+    <img src="{{ '/assets/img/garret.png' | relative_url }}" alt="Garret the Carrot, the Partytime ^s mascot, dancing" width="700" height="800">
+  </div>
+</section>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<section id="grow" class="dark">
+  <div class="wrap">
+    <h2>From baby carrots to young engineers</h2>
+    <p class="lede">Four stages, the same for everyone. Each one comes with a job you can do on day one.</p>
+    <div class="stages">
+      <div class="stage">
+        <svg width="40" height="48" viewBox="0 0 200 260" aria-hidden="true"><path d="M100 120 C90 100 86 90 92 80 M100 120 C108 100 116 92 126 92" stroke="#4DB583" stroke-width="14" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="150" rx="26" ry="30" fill="#F9A773"/></svg>
+        <h3>Seed</h3>
+        <p>First visit, 4-H club night or FIRST LEGO League. Drive the robot, sit in on a design review, pick a crew.</p>
+      </div>
+      <div class="stage">
+        <svg width="52" height="72" viewBox="0 0 200 260" aria-hidden="true"><path d="M100 80 C80 50 74 34 84 24 M100 80 C112 50 124 40 140 42" stroke="#4DB583" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M70 90 Q100 76 130 90 Q126 150 100 200 Q74 150 70 90 Z" fill="#F9A773"/></svg>
+        <h3>Sprout</h3>
+        <p>Rookie season. Run the simulator, make your first PARTY commit, talk a note into ShopTalk.</p>
+      </div>
+      <div class="stage">
+        <svg width="64" height="96" viewBox="0 0 200 260" aria-hidden="true"><path d="M100 72 C74 44 66 24 78 12 M100 72 C100 40 106 20 120 10 M100 72 C124 46 146 38 158 46" stroke="#4DB583" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M58 80 Q100 62 142 80 Q138 160 100 240 Q62 160 58 80 Z" fill="#F9A773"/></svg>
+        <h3>Taproot</h3>
+        <p>Veteran. Lead a robot, review pull requests, present to judges, teach the sprouts.</p>
+      </div>
+      <div class="stage harvest">
+        <svg width="72" height="110" viewBox="0 0 200 260" aria-hidden="true"><path d="M100 72 C70 40 60 20 74 8 M100 72 C100 36 104 14 118 4 M100 72 C126 44 150 34 162 44" stroke="#373435" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M52 80 Q100 58 148 80 Q144 160 100 252 Q56 160 52 80 Z" fill="#FBF6EC"/><polyline points="72,124 84,110 96,124" fill="none" stroke="#373435" stroke-width="8" stroke-linecap="round"/><polyline points="106,124 118,110 130,124" fill="none" stroke="#373435" stroke-width="8" stroke-linecap="round"/></svg>
+        <h3>Harvest</h3>
+        <p>Alumni. College, careers, and coming back to mentor. <a href="{{ '/alumni/' | relative_url }}">Where are they now?</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- Page Title, Meta Description -->
-  <title></title>
-  <meta name="description" content="">
+<section class="wrap garret">
+  <img src="{{ '/assets/img/garret-event.jpg' | relative_url }}" alt="Two team members in Partytime ^s shirts beside Garret the Carrot in costume and the robot at an FTC event" width="960" height="1200">
+  <div class="text">
+    <h2>Garret is real. Carrot-sized, person-shaped.</h2>
+    <p class="lede">At events a full-size carrot costume dances in the pits and the stands. Judges remember the robot. Everyone remembers the carrot. Garret started as a drawing by a team member, now an alum, and the caret in our name grew out of it. Ask whose turn it is to wear him.</p>
+  </div>
+</section>
 
-  <!-- Open Graph tags for Social Media -->
-  <!-- https://www.freecodecamp.org/news/what-is-open-graph-and-how-can-i-use-it-for-my-website -->
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
+<section id="seasons" class="wrap">
+  <h2>Every season, a new row</h2>
+  <p class="lede">The garden never gets replanted. Each season adds one row, and the rows underneath stay, with their robot, notebook and code.</p>
+  <div class="rows">
+    {% assign total = site.data.seasons | size %}
+    {% for s in site.data.seasons %}
+      {% assign sprouts = total | minus: forloop.index0 %}
+      {% if s.page %}<a class="row{% if forloop.first %} current{% endif %}" href="{{ s.page | relative_url }}">{% else %}<div class="row">{% endif %}
+        <span class="years">{{ s.years }}</span>
+        <span class="game">{{ s.game }}</span>
+        <span class="note">{{ s.note }}</span>
+        <span class="sprouts" aria-hidden="true">{% for i in (1..sprouts) %}^{% endfor %}</span>
+      {% if s.page %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </div>
+  <p class="small"><a href="{{ '/seasons/' | relative_url }}">All seasons, as seed packets</a></p>
+</section>
 
-  <!-- Favicon and App icon -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
+<section class="sand">
+  <div class="wrap">
+    <h2>Every design goes through the PARTY</h2>
+    {% include party.html %}
+  </div>
+</section>
 
-  <!-- Stylesheet and/or JavaScript link(s) -->
-  <link rel="stylesheet" href="css/style.css">
-
-</head>
-
-<body>
-
-  <!-- Add your site or application content here -->
-  <p>Website for FTC 14169 PartyTime^s team mascot, Garret the Carrot</p>
-
-</body>
-
-</html>
+<section id="join" class="wrap split">
+  <div class="panel ink">
+    <h3>Plant yourself</h3>
+    <p>Students in grades [GRADES] can join any fall. No experience needed: that is what the seed stage is for.</p>
+    <a class="btn light" href="{{ '/join/' | relative_url }}">How to join</a>
+  </div>
+  <div class="panel outline">
+    <h3>Water the garden</h3>
+    <p>Sponsors and mentors keep the patch growing every year: parts, field time and travel to events.</p>
+    <a class="btn" href="{{ '/seeded/' | relative_url }}">How we&#8217;re seeded</a>
+  </div>
+</section>

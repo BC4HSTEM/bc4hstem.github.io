@@ -1,0 +1,17 @@
+---
+layout: default
+title: Research library
+description: "What Partytime ^s has learned about 3D printing, coding, building, electronics, CAD and judging, written down for our students and for other teams."
+---
+<section class="wrap">
+  <p class="eyebrow">Research library</p>
+  <h1 class="h" style="font-size:clamp(48px,7vw,88px)">Know-how that isn&#8217;t only in mentors&#8217; heads</h1>
+  <p class="lede">What we&#8217;ve learned, written down for our own students and for any team that wants it. Each article starts as a PARTY note and gets better every season.</p>
+  <div class="cards">
+    {% assign sections = site.pages | where: "layout", "article" | sort: "order" %}
+    {% for p in sections %}
+    <a class="card" href="{{ p.url | relative_url }}"><p class="tag">{{ p.section }}</p><h3>{{ p.title }}</h3><p>{{ p.lede }}</p></a>
+    {% endfor %}
+  </div>
+  <p class="small" style="margin-top:32px">Want to add an article? Copy any page in the <a href="https://github.com/BC4HSTEM/bc4hstem.github.io/tree/main/library">library folder</a>, write what you learned, and open a pull request.</p>
+</section>

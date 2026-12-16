@@ -1,0 +1,10 @@
+# One card per alum, added ONLY with their own yes (the check-in). Alumni are adults; never add a current student.
+# Every field is optional except name and year. tag: College, Working or Mentoring.
+# - name: "First Last"
+#   year: 2024
+#   seasons: "2021–24"
+#   then: "Lead programmer"
+#   now: "School · major"
+#   quote: "One line about the team"
+#   tag: College
+[]

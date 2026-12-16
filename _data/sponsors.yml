@@ -1,0 +1,9 @@
+# "How we're seeded": sponsors, added only with their OK to show the name and logo.
+# Put the logo in assets/img/sponsors/. level: Seed, Sprout, Taproot or Harvest (names only until the coach sets amounts).
+# - name: "Company"
+#   url: "https://example.com"
+#   logo: "/assets/img/sponsors/company.png"
+#   level: Taproot
+#   since: "2025–26"
+#   gave: "What it paid for, e.g. a season of field parts"
+[]

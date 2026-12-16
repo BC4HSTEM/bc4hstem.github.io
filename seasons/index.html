@@ -1,0 +1,38 @@
+---
+layout: default
+title: Seasons
+description: "Every Partytime ^s season since 2018, one seed packet each: the game, what we built and what it grew."
+---
+<section class="wrap">
+  <p class="pen" style="font-size:30px;margin:0;color:var(--leaf-deep)">Partytime^s Seed Co.</p>
+  <h1 class="h" style="font-size:clamp(48px,7vw,88px)">The seed rack</h1>
+  <p class="lede">One packet per season. Each one says what we planted and what it grew.</p>
+  <div class="rack">
+    <div class="packet empty">
+      <p class="co">2027–28</p>
+      <p class="pen" style="font-size:30px;margin:4px 0">Plant here</p>
+      <p class="small" style="margin:0">Next season&#8217;s packet. Adding it is one entry in <code>_data/seasons.yml</code>.</p>
+    </div>
+    {% for p in site.data.seasons %}
+    {% if p.page %}<a class="packet" href="{{ p.page | relative_url }}">{% else %}<div class="packet">{% endif %}
+      <div class="top" style="background: {{ p.color }}">
+        <p class="co">{{ p.years }} · Seed Co.</p>
+        <p class="game">{{ p.game }}</p>
+        <p class="variety">{{ p.variety }}</p>
+      </div>
+      <dl>
+        <dt>Grew</dt><dd>{{ p.grew }}</dd>
+        <dt>Yield</dt><dd>{{ p.yield }}</dd>
+      </dl>
+    {% if p.page %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+<section class="sand">
+  <div class="wrap">
+    <p class="pen" style="font-size:28px;margin:0">Growing instructions, on the back of every packet</p>
+    <h2>Run the PARTY</h2>
+    {% include party.html detail=true %}
+    <p class="small">Repeat for every subsystem and after every competition. Every loop goes in the notebook.</p>
+  </div>
+</section>

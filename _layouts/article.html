@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="wrap article">
+  <p class="eyebrow"><a href="{{ '/library/' | relative_url }}">Research library</a>{% if page.section %} · {{ page.section }}{% endif %}</p>
+  <h1 class="h">{{ page.title }}</h1>
+  {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  <div class="prose">
+{{ content }}
+  </div>
+  <p class="small">Something missing or wrong? Add it with a pull request, or tell a mentor. <a href="https://github.com/BC4HSTEM/bc4hstem.github.io/blob/main/{{ page.path }}">Edit this page on GitHub</a></p>
+</article>

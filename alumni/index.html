@@ -1,0 +1,39 @@
+---
+layout: default
+title: "The Harvest: where are they now?"
+description: "Partytime ^s alumni: where our baby carrots grew to."
+---
+<section class="wrap">
+  <p class="pen" style="font-size:32px;margin:0;color:var(--leaf-deep)">The Harvest</p>
+  <h1 class="h" style="font-size:clamp(48px,7vw,88px)">Where are they now?</h1>
+  <p class="lede">They came in as baby carrots. Here&#8217;s what they grew into. Every card is written by the alum, shared with their OK, and updated whenever they check in.</p>
+
+  {% assign alumni = site.data.alumni %}
+  {% if alumni.size > 0 %}
+  <div class="cards">
+    {% for a in alumni %}
+    <article class="card alum">
+      {% if a.tag %}<p class="tag">{{ a.tag }}</p>{% endif %}
+      <h3>{{ a.name }}</h3>
+      <p class="small">Class of {{ a.year }}{% if a.seasons %} · {{ a.seasons }}{% endif %}</p>
+      {% if a.then %}<p><b>Then</b> · {{ a.then }}</p>{% endif %}
+      {% if a.now %}<p><b>Now</b> · {{ a.now }}</p>{% endif %}
+      {% if a.quote %}<p class="quote">&#8220;{{ a.quote }}&#8221;</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card" style="margin-top:32px;max-width:680px">
+    <h3>The first cards are on their way</h3>
+    <p>We&#8217;re asking our alumni to check in. If you were a Partytime ^s, we&#8217;d love to hear where you landed.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="sand">
+  <div class="wrap">
+    <h2>Alumni, check in</h2>
+    <p class="lede">Once a year, tell us where you&#8217;ve grown. We only publish what you say yes to, and you can ask us to take your card down at any time.</p>
+    <a class="btn primary" href="[ALUMNI CHECK-IN FORM LINK]">Check in</a>
+  </div>
+</section>
