@@ -1,6 +1,6 @@
 # One entry per season, newest first. A new season = add an entry at the top (and a page in seasons/ if it has one).
 # note: the line on the home page row. variety/grew/yield: the seed packet on the Seasons page.
-# Only put facts here we can check (FTC records, our repos, the notebook). Unknown: "[ASK A MENTOR]".
+# Only put facts here we can check (FTC records, our repos, the notebook). Unknown: "Coming soon".
 - years: "2026–27"
   game: BIOBUZZ
   page: /seasons/2026-2027/
@@ -55,18 +55,18 @@
   variety: "Hardy, home-grown"
   color: "#C9B3F0"
   grew: "Coded in OnBot Java through the COVID season."
-  yield: "[ASK A MENTOR]"
+  yield: "Coming soon"
 - years: "2019–20"
   game: SKYSTONE
-  note: "[ASK A MENTOR: robot, award or lesson]"
+  note: "Coming soon."
   variety: "Unlabeled"
   color: "#E9B6D8"
-  grew: "[ASK A MENTOR]"
-  yield: "[ASK A MENTOR]"
+  grew: "Coming soon"
+  yield: "Coming soon"
 - years: "2018–19"
   game: ROVER RUCKUS
   note: "Where the patch was planted."
   variety: "First planting"
   color: "#F2E3A0"
   grew: "Where the patch began."
-  yield: "[ASK A MENTOR]"
+  yield: "Coming soon"

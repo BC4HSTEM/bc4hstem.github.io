@@ -23,6 +23,7 @@ h3 { font-size: 28px; }
 .btn { display: inline-block; padding: 16px 24px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 17px; border: 2px solid var(--ink); color: var(--ink); }
 .btn.primary { background: var(--carrot-deep); border-color: var(--carrot-deep); color: #FFFDF8; }
 .btn.light { background: var(--carrot); border-color: var(--carrot); color: var(--ink); }
+.btn.soon { border-style: dashed; color: var(--muted); cursor: default; }
 .btn:hover { filter: brightness(.95); color: inherit; }
 .btn.primary:hover { color: #FFFDF8; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }

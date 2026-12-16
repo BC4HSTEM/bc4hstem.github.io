@@ -13,4 +13,4 @@ lede: "Wiring, hub configuration names, and looking after batteries."
 Every motor and servo name in the Driver Hub configuration must match the code exactly. The simulator&#8217;s Robot Workbench lists every name the code asks for and flags the ones the robot doesn&#8217;t have.
 
 ## Batteries
-<p class="todo">[MENTOR: how we charge, label and rotate batteries, and when one is retired]</p>
+<p class="todo">Coming soon: how we charge, label and rotate batteries, and when one is retired.</p>

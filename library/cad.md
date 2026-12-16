@@ -6,7 +6,7 @@ order: 5
 lede: "Getting started with CAD, and models of our past robots."
 ---
 ## Start here
-<p class="todo">[MENTOR: which CAD tool the team uses, and a link to our shared models]</p>
+<p class="todo">Coming soon: which CAD tool the team uses, and a link to our shared models.</p>
 
 ## From sketch to part
 1. Sketch the idea on paper and add it to the notebook (the **A** in PARTY).

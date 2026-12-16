@@ -18,7 +18,7 @@ Plain GitHub Pages (Jekyll). No build tools: edit a file, open a pull request, a
 ## Rules
 
 - Students are minors: first names only, never a last name, school or email.
-- Facts must be checkable (FTC records, our repos, the notebook). If unsure, write `[ASK A MENTOR]`.
+- Facts must be checkable (FTC records, our repos, the notebook). If unsure, write "Coming soon".
 - Commit messages use the PARTY format, as in the season repo.
 
 ## Preview on your laptop (optional)

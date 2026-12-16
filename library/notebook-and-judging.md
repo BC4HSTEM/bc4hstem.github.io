@@ -16,4 +16,4 @@ Students record notes in ShopTalk at the robot by talking, typing or adding phot
 Design, Control, Think, Sustain, Motivate, Innovate and Inspire placements: see [every season](/seasons/).
 
 ## Interview practice
-<p class="todo">[MENTOR: the questions we practise, and who runs mock interviews]</p>
+<p class="todo">Coming soon: the questions we practise, and who runs mock interviews.</p>
