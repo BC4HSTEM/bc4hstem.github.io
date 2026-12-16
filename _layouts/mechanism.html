@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- assign robot = site.data.notebook.robots | where: "id", page.robot | first -%}
+{%- assign mine = site.data.notebook.commits | where: "robot", page.robot | where: "area", page.area | reverse -%}
+<article class="wrap mechanism">
+  <p class="crumbs"><a href="{{ '/notebook/' | relative_url }}">Notebook</a> / {{ robot.name }} / {{ page.area | capitalize }}</p>
+  <p class="pen dateline">One mechanism, the whole season</p>
+  <h1 class="h">{{ page.heading | default: page.area | capitalize }}</h1>
+  {% assign intro = content | strip %}
+  {% if intro != "" %}<div class="prose lede">{{ content }}</div>{% endif %}
+  <div class="stats">
+    <div><p class="n">{{ mine.size }}</p><p>PARTY commits</p></div>
+    {% if mine.size > 0 %}<div><p class="n">{{ mine.first.date | date: "%b %-d" }}</p><p>first</p></div>
+    <div><p class="n">{{ mine.last.date | date: "%b %-d" }}</p><p>latest</p></div>{% endif %}
+  </div>
+  <h2 style="margin-top:48px">How it changed</h2>
+  <p class="lede">Each step is a PARTY commit, oldest first.</p>
+  <ol class="timeline">
+    {% for e in mine %}<li>{% include entry.html e=e day_link=true %}</li>{% endfor %}
+  </ol>
+</article>

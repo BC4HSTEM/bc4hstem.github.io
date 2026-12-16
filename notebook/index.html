@@ -1,0 +1,86 @@
+---
+layout: default
+title: Engineering notebook
+description: "The Partytime ^s 2026–27 engineering notebook: every PARTY step, every day, for every robot."
+---
+{%- assign all = site.data.notebook.commits -%}
+{%- assign days = all | map: "date" | uniq -%}
+{%- assign areas = all | map: "area" | uniq | sort -%}
+<section class="wrap">
+  <p class="pen dateline">2026–27 BIOBUZZ · Engineering notebook</p>
+  <h1 class="h" style="font-size:clamp(48px,7vw,88px)">Every PARTY, every day</h1>
+  <p class="lede">Each meeting is an entry, sorted by date, then robot, then mechanism. Code changes arrive on their own from GitHub; build notes and photos from ShopTalk are coming soon.</p>
+  <div class="stats">
+    <div><p class="n">{{ all.size }}</p><p>PARTY entries</p></div>
+    <div><p class="n">{{ days.size }}</p><p>days</p></div>
+    <div><p class="n">5</p><p>PARTY steps</p></div>
+    <div><p class="n">Feb 27</p><p>WV Championship</p></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="filters" data-filter="robot" role="group" aria-label="Filter by robot">
+    <span class="label">Robot</span>
+    <button type="button" data-value="" aria-pressed="true">All robots</button>
+    {% for r in site.data.notebook.robots %}<button type="button" data-value="{{ r.id }}" aria-pressed="false">{{ r.name }}</button>{% endfor %}
+  </div>
+  <div class="filters" data-filter="step" role="group" aria-label="Filter by PARTY step">
+    <span class="label">Step</span>
+    <button type="button" data-value="" aria-pressed="true">All steps</button>
+    {% assign steps = "P,A,R,T,Y" | split: "," %}{% for s in steps %}<button type="button" data-value="{{ s }}" aria-pressed="false">{{ s }}</button>{% endfor %}
+  </div>
+  <div class="filters">
+    <label class="label" for="area">Mechanism</label>
+    <select id="area" data-filter="area"><option value="">All mechanisms</option>{% for a in areas %}<option>{{ a }}</option>{% endfor %}</select>
+  </div>
+
+  <table class="nb">
+    <thead><tr><th>Date</th><th>Robot</th><th>Mechanism</th><th>Step</th><th>Entry</th><th>Code</th></tr></thead>
+    <tbody>
+    {% for e in all %}
+      {%- assign mech = site.mechanisms | where: "robot", e.robot | where: "area", e.area | first -%}
+      <tr data-robot="{{ e.robot }}" data-step="{{ e.step }}" data-area="{{ e.area }}">
+        <td class="nowrap"><a href="{{ '/notebook/' | append: e.date | append: '/' | relative_url }}">{{ e.date | date: "%b %-d" }}</a></td>
+        <td>{{ e.robot_name }}</td>
+        <td>{% if mech %}<a href="{{ mech.url | relative_url }}">{{ e.area }}</a>{% else %}{{ e.area }}{% endif %}</td>
+        <td><span class="step step-{{ e.step }}" title="{{ e.step_name }}">{{ e.step }}</span></td>
+        <td>{{ e.summary | escape }}</td>
+        <td><a class="mono" href="{{ e.url }}">{{ e.short }}</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="small" id="shown" aria-live="polite"></p>
+</section>
+
+<section class="sand">
+  <div class="wrap cards" style="margin-top:0">
+    <div class="card"><h3>Where entries come from</h3><p>Every commit in the format <span class="mono">L(area): summary</span> on the season repo becomes an entry. The letter is the PARTY step, the area is the mechanism, and the branch is the robot. The notebook updates itself every few hours.</p></div>
+    <div class="card"><h3>What students write</h3><p>Each day&#8217;s page has room for the question we were answering, build notes, the team and a sign-off. Build notes and photos from ShopTalk are coming soon.</p></div>
+    <div class="card"><h3>For judges</h3><p>Open any day for its five PARTY steps, or any mechanism for how it changed over the season. A print layout is coming soon.</p></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.nb tbody tr'));
+  var want = { robot: '', step: '', area: '' };
+  function apply() {
+    var n = 0;
+    rows.forEach(function (r) {
+      var ok = (!want.robot || r.dataset.robot === want.robot) && (!want.step || r.dataset.step === want.step) && (!want.area || r.dataset.area === want.area);
+      r.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('shown').textContent = n + ' of ' + rows.length + ' entries shown.';
+  }
+  document.querySelectorAll('.filters[data-filter]').forEach(function (g) {
+    g.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      want[g.dataset.filter] = b.dataset.value; apply();
+    });
+  });
+  document.getElementById('area').addEventListener('change', function (ev) { want.area = ev.target.value; apply(); });
+  apply();
+})();
+</script>
