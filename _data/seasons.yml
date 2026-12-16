@@ -1,0 +1,72 @@
+# One entry per season, newest first. A new season = add an entry at the top (and a page in seasons/ if it has one).
+# note: the line on the home page row. variety/grew/yield: the seed packet on the Seasons page.
+# Only put facts here we can check (FTC records, our repos, the notebook). Unknown: "Coming soon".
+- years: "2026–27"
+  game: BIOBUZZ
+  page: /seasons/2026-2027/
+  note: "Two robots and a mentor copy of each, a turret that tracks the HIVE, a simulator and a notebook you can talk into. WV Championship: Feb 27, 2027."
+  variety: "Talk-into-it notebook"
+  color: "#F9A773"
+  grew: "Two robots, a turret that tracks the HIVE, a simulator to practice in."
+  yield: "5th at the WV scrimmage. WV Championship Feb 27."
+- years: "2025–26"
+  game: DECODE
+  note: "First flywheel launcher and Pedro Pathing. Sustain Award winner, then on to the Chesapeake Championship."
+  variety: "Flywheel launcher"
+  color: "#4DB583"
+  grew: "A flywheel launcher and Pedro Pathing; six rookies joined."
+  yield: "Sustain Award, then the Chesapeake Championship."
+  awards: "Sustain Award, then on to the Chesapeake Championship"
+- years: "2024–25"
+  game: INTO THE DEEP
+  note: "Mirrored slides and a 3D-printed claw; programmers moved to Git. Think Award winner, Motivate 2nd."
+  variety: "Mirrored slides"
+  color: "#9CC9F0"
+  grew: "Mirrored slides and a claw; the coders moved to Git."
+  yield: "Think Award · Motivate 2nd."
+  awards: "Think Award · Motivate Award 2nd"
+- years: "2023–24"
+  game: CENTERSTAGE
+  note: "An arm that reaches both sides, a drone launcher and camera vision. Control 2nd; hosted a 7-team scrimmage."
+  variety: "Two-sided arm"
+  color: "#FFD66B"
+  grew: "An arm that reaches both sides and a drone launcher."
+  yield: "Control 2nd · hosted a 7-team scrimmage."
+  awards: "Control Award 2nd"
+- years: "2022–23"
+  game: POWERPLAY
+  note: "A carrot-shaped cone grabber and LED signals for the driver. Control Award winner, Innovate 2nd; about 25,000 people reached."
+  variety: "Carrot-claw heirloom"
+  color: "#F4C095"
+  grew: "A Viper slide and a carrot-shaped cone grabber."
+  yield: "Control Award · Innovate 2nd · about 25,000 people reached."
+  awards: "Control Award · Innovate Award 2nd"
+- years: "2021–22"
+  game: FREIGHT FRENZY
+  note: "Vision and a belt-driven arm. Design Award at the Chesapeake Championship, plus Motivate, Inspire, Think and Control awards."
+  variety: "Vision variety"
+  color: "#A8D5BA"
+  grew: "A belt-driven arm and camera vision."
+  yield: "Design Award at the Chesapeake Championship, plus five more."
+  awards: "Design Award at the Chesapeake Championship · Motivate Award · Design Award · Inspire 3rd · Think 3rd · Control 2nd"
+- years: "2020–21"
+  game: ULTIMATE GOAL
+  note: "Coded in OnBot Java through the COVID season."
+  variety: "Hardy, home-grown"
+  color: "#C9B3F0"
+  grew: "Coded in OnBot Java through the COVID season."
+  yield: "Coming soon"
+- years: "2019–20"
+  game: SKYSTONE
+  note: "Coming soon."
+  variety: "Unlabeled"
+  color: "#E9B6D8"
+  grew: "Coming soon"
+  yield: "Coming soon"
+- years: "2018–19"
+  game: ROVER RUCKUS
+  note: "Where the patch was planted."
+  variety: "First planting"
+  color: "#F2E3A0"
+  grew: "Where the patch began."
+  yield: "Coming soon"

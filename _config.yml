@@ -1,0 +1,10 @@
+# Partytime ^s website: plain GitHub Pages (Jekyll). No build tools: GitHub builds it on every merge to main.
+title: "Partytime ^s"
+description: "FIRST Tech Challenge team #14169, a Berkeley County Walker Bots 4-H STEM team in Martinsburg, West Virginia."
+url: "https://bc4hstem.github.io"
+baseurl: ""
+lang: en
+markdown: kramdown
+exclude:
+  - README.md
+  - legacy

@@ -1,0 +1,52 @@
+---
+layout: default
+title: "How we're seeded"
+description: "The sponsors, families and 4-H club that keep the Partytime ^s garden growing, and how to join them."
+---
+<section class="wrap">
+  <p class="pen" style="font-size:32px;margin:0;color:var(--leaf-deep)">What&#8217;s in the soil</p>
+  <h1 class="h" style="font-size:clamp(48px,7vw,88px)">How we&#8217;re seeded</h1>
+  <p class="lede">Every robot starts as a seed somebody else planted: a part, a ride to an event, an evening of mentoring. Here&#8217;s who keeps the garden growing.</p>
+  <div class="cards">
+    <div class="card"><p class="tag">The soil</p><h3>A 4-H club since 2011</h3><p>Berkeley County Walker Bots 4-H STEM grows teams from FIRST LEGO League up.</p></div>
+    <div class="card"><p class="tag">The water</p><h3>Mentors and families</h3><p>They water. Students grow.</p></div>
+    <div class="card"><p class="tag">The sunshine</p><h3>Our sponsors</h3><p>Parts, field time and travel to events. Thank you.</p></div>
+  </div>
+</section>
+
+<section class="sand" id="sponsors">
+  <div class="wrap">
+    <h2>Thank you to our sponsors</h2>
+    {% if site.data.sponsors.size > 0 %}
+    <div class="logos">
+      {% for sp in site.data.sponsors %}
+      <a href="{{ sp.url }}">
+        {% if sp.logo %}<img src="{{ sp.logo | relative_url }}" alt="{{ sp.name }} logo">{% endif %}
+        <b>{{ sp.name }}</b>
+        {% if sp.level %}<span class="small">{{ sp.level }}{% if sp.since %} · since {{ sp.since }}{% endif %}</span>{% endif %}
+        {% if sp.gave %}<span class="small">{{ sp.gave }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="lede">Sponsor logos go here, each with what their gift paid for this season.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="wrap" id="sponsor">
+  <h2>Sponsor a row</h2>
+  <p class="lede">A sponsorship pays for a season of growing: parts, field elements, event fees and travel. Every sponsor gets a thank-you on this page.</p>
+  <p class="todo" style="margin-top:24px">Sponsor levels and a sponsor kit are coming soon.</p>
+  <div class="split" style="margin-top:32px">
+    <div class="panel outline">
+      <h3>What a season looks like</h3>
+      <p>{{ site.data.seasons.size }} seasons since 2018. Awards for Design, Control, Think, Sustain and more. Robots, notebooks and code we share with other teams.</p>
+      <p><a href="{{ '/seasons/' | relative_url }}">See every season</a> · <a href="{{ '/join/#outreach' | relative_url }}">Our outreach</a></p>
+    </div>
+    <div class="panel ink">
+      <h3>Talk to us</h3>
+      <p>How to give is coming soon. Until then, talk to a mentor at any Thursday meeting.</p>
+    </div>
+  </div>
+</section>

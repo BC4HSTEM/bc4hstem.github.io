@@ -1,0 +1,75 @@
+---
+layout: default
+title: "You're invited"
+description: "Join Partytime ^s, FTC #14169: students, families, mentors and sponsors in Berkeley County, West Virginia."
+---
+<section class="wrap split" style="align-items:center">
+  <div>
+    <p class="eyebrow">The announcer&#8217;s version</p>
+    <p class="pen" style="font-size:44px;margin:0">&#8220;&#8230;and the Partytimes!&#8221;</p>
+    <p class="lede">Close enough. The caret is silent. The carrots are not.</p>
+    <h1 class="h" style="font-size:clamp(48px,7vw,88px)">You&#8217;re invited.</h1>
+    <p class="lede">Every season since 2018 we build a robot, fill a notebook and throw a few parties for our county. Students run it; mentors and families back them up.</p>
+  </div>
+  <div class="invite">
+    <p class="pen" style="font-size:28px;margin:0">The Partytime^s request the pleasure of your company</p>
+    <dl>
+      <dt>What</dt><dd>FIRST Tech Challenge robotics, designed, built and coded by students</dd>
+      <dt>Hosts</dt><dd>Berkeley County Walker Bots 4-H STEM, a club since 2011</dd>
+      <dt>Where</dt><dd>Martinsburg, West Virginia</dd>
+      <dt>Who</dt><dd>Students in 4-H, no experience needed</dd>
+      <dt>When</dt><dd>Thursdays 5:30–8 pm, and the first Wednesday of each month 6–8 pm</dd>
+      <dt>Cost</dt><dd>Free. You just need to be a 4-H club member.</dd>
+      <dt>Dress</dt><dd>Safety glasses. Carrot costume optional.</dd>
+    </dl>
+    <div class="buttons">
+      <span class="btn soon">Join form coming soon</span>
+      <a class="btn" href="{{ '/seeded/#sponsor' | relative_url }}">Sponsor or mentor</a>
+    </div>
+  </div>
+</section>
+
+<section class="sand">
+  <div class="wrap split">
+    <div class="panel outline">
+      <p class="pen" style="font-size:28px;margin:0">Next party</p>
+      <h3>West Virginia Championship</h3>
+      <p>February 27, 2027 · BIOBUZZ season</p>
+    </div>
+    <div class="panel outline">
+      <p class="pen" style="font-size:28px;margin:0">Last party</p>
+      <p><b>WV scrimmage, December 6, 2026.</b> 5th place, 2 wins and 4 losses, and a notebook full of things to fix.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <h2>For families</h2>
+  <details><summary>Who can join?</summary><p>Any student who is a 4-H club member. No experience needed: new members start as seeds and learn by doing. Grade levels: coming soon.</p></details>
+  <details><summary>When and where do you meet?</summary><p><b>Every Thursday, 5:30–8 pm:</b> STEM build night, where we design, build and code.<br><b>First Wednesday of each month, 6–8 pm:</b> the 4-H club meeting.<br>Location: coming soon.</p></details>
+  <details><summary>What does it cost?</summary><p>Nothing. The team is free; students just need to be 4-H club members.</p></details>
+  <details><summary>What will my student learn?</summary><p>Design, building, programming, and the PARTY engineering process. They also learn to keep an engineering notebook, present to judges and work as a team.</p></details>
+  <details><summary>How do you keep students safe online?</summary><p>Students appear by first name only. Photos are shared with family permission.</p></details>
+</section>
+
+<section id="outreach" class="sand">
+  <div class="wrap">
+    <h2>Parties we&#8217;ve thrown</h2>
+    <p class="lede">Outreach is half of FIRST. We like to make it a party.</p>
+    <div class="cards">
+      {% for p in site.data.outreach %}
+      <div class="card"><p class="tag">{{ p.when }}</p><h3>{{ p.what }}</h3><p>{{ p.detail }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Party favors we took home</h2>
+  <p class="lede">Awards by season, from FTC records.</p>
+  <div class="cards">
+    {% for s in site.data.seasons %}{% if s.awards %}
+    <div class="card"><p class="tag">{{ s.years }} · {{ s.game }}</p><p>{{ s.awards }}</p></div>
+    {% endif %}{% endfor %}
+  </div>
+</section>

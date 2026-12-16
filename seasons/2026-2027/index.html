@@ -1,0 +1,49 @@
+---
+layout: default
+title: "2026–27 BIOBUZZ"
+description: "The Partytime ^s 2026–27 BIOBUZZ season: our robots, our code and how we're doing."
+season: "2026-2027"
+---
+{% assign s = site.data.seasons | where: "game", "BIOBUZZ" | first %}
+<section class="wrap season-hero">
+  <div class="text">
+    <p class="eyebrow">Row {{ site.data.seasons | size }} in the garden · Season {{ s.years }}</p>
+    <h1>BIOBUZZ</h1>
+    <p class="lede">Launch pollen and nectar into the HIVE until it tips. Our answer: two robots and a mentor copy of each, one shared codebase, and a turret that keeps the launcher pointed at the HIVE while the driver drives.</p>
+  </div>
+</section>
+
+<section class="sand">
+  <div class="wrap">
+    <h2>This season&#8217;s robots</h2>
+    <p class="lede">Each robot has a profile in the season repo, so the simulator and this page describe the same machine.</p>
+    <div class="cards">
+      {% for r in site.data.robots[page.season] %}
+      <div class="card">
+        <h3>{{ r.name }}</h3>
+        <p>{{ r.line }}</p>
+        <p class="small">{{ r.parts }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap split">
+  <div>
+    <h2>Grow with us: student guides</h2>
+    <div class="cards">
+      <a class="card" href="https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/blob/main/docs/student-setup.md"><h3>Student setup</h3><p>New laptop to driving the simulator, about 45 minutes.</p></a>
+      <a class="card" href="https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/blob/main/docs/sourcetree.md"><h3>SourceTree</h3><p>Branch, PARTY commit, pull request.</p></a>
+      <a class="card" href="https://github.com/BC4HSTEM/virtual-robot-partytime-lab"><h3>Simulator lab</h3><p>Robot profiles, mechanisms, dashboards.</p></a>
+      <a class="card" href="https://github.com/BC4HSTEM/virtual-robot-partytime-lab/blob/main/docs/PARTY.md"><h3>The PARTY process</h3><p>How every design gets made.</p></a>
+    </div>
+  </div>
+  <div class="panel outline record" style="flex:0 1 380px;align-self:start">
+    <h3>Season record</h3>
+    <p>WV Scrimmage, Dec 6, 2026 · 5th (2-4-0)</p>
+    <p>WV Championship, Feb 27, 2027 · coming up</p>
+    <p class="small"><a href="https://ftcscout.org/teams/14169">Live results on FTC Scout</a></p>
+    <p><a href="https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz">Season code on GitHub</a></p>
+  </div>
+</section>
