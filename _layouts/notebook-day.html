@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- assign day = page.day | date: "%Y-%m-%d" -%}
+{%- assign today = site.data.notebook.commits | where: "date", day -%}
+{%- assign robots = today | map: "robot_name" | uniq | join: ", " -%}
+{%- assign areas = today | map: "area" | uniq | join: ", " -%}
+{%- assign days = site.notebook | sort: "day" -%}
+<article class="wrap notebook-day">
+  <p class="crumbs"><a href="{{ '/notebook/' | relative_url }}">Notebook</a> / {{ page.day | date: "%B %Y" }} / {{ page.day | date: "%a %b %-d" }}</p>
+  <p class="pen dateline">{{ page.day | date: "%A, %B %-d, %Y" }} · Entry 14169-{{ page.day | date: "%m%d" }}</p>
+  <h1 class="h">{{ page.question | default: "What we worked on" }}</h1>
+  <dl class="facts">
+    <dt>Robots</dt><dd>{{ robots }}</dd>
+    <dt>Mechanisms</dt><dd>{{ areas }}</dd>
+    {% if page.team %}<dt>Team</dt><dd>{{ page.team }}</dd>{% endif %}
+    {% if page.where %}<dt>Where</dt><dd>{{ page.where }}</dd>{% endif %}
+  </dl>
+
+  {% assign steps = "P,A,R,T,Y" | split: "," %}
+  {% for s in steps %}
+    {% assign these = today | where: "step", s %}
+    {% if these.size > 0 %}
+    <section class="party-row">
+      <p class="big-step step-{{ s }}">{{ s }}</p>
+      <div>
+        <h2>{{ these.first.step_name }}</h2>
+        {% for e in these %}{% include entry.html e=e %}{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  {% endfor %}
+
+  <section class="build-notes">
+    <h2>Build notes</h2>
+    {% assign notes = content | strip %}
+    {% if notes != "" %}<div class="prose">{{ content }}</div>
+    {% else %}<p class="small">Build notes and photos from ShopTalk: coming soon.</p>{% endif %}
+  </section>
+
+  <footer class="day-foot">
+    <span>{% if page.signed %}Signed: {{ page.signed }}{% endif %}{% if page.checked %} · Checked: {{ page.checked }}{% endif %}</span>
+    <span>
+    {% for d in days %}{% if d.url == page.url %}
+      {% assign i = forloop.index0 %}
+      {% assign pi = i | minus: 1 %}
+      {% if i > 0 %}{% assign prev = days[pi] %}<a href="{{ prev.url | relative_url }}">Previous day</a> · {% endif %}
+      <a href="{{ '/notebook/' | relative_url }}">All days</a>
+      {% if forloop.last == false %}{% assign nxt = days[forloop.index] %} · <a href="{{ nxt.url | relative_url }}">Next day</a>{% endif %}
+    {% endif %}{% endfor %}
+    </span>
+  </footer>
+</article>

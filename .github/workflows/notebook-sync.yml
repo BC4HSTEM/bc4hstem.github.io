@@ -1,0 +1,30 @@
+# Rebuilds the notebook from the season repo's PARTY commits, every few hours and on demand.
+name: Notebook sync
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: notebook-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: BC4HSTEM/bc4hstem-2026-2027-biobuzz
+          path: season
+          fetch-depth: 0
+      - name: Fetch every robot branch
+        run: git -C season fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+      - run: python3 scripts/notebook_sync.py season
+      - name: Commit if anything changed
+        run: |
+          git add _data/notebook.json _notebook _mechanisms
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "T(notebook): sync from the season repo" -m "Problem: New PARTY commits in the season repo." -m "Did: Ran scripts/notebook_sync.py." -m "Result: The notebook has the latest entries." -m "Next: Runs again in a few hours."
+          git push

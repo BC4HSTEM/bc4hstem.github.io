@@ -1,0 +1,12 @@
+{%- comment -%} One PARTY commit. include.e = the commit; include.day_link = link the date to its day page. {%- endcomment -%}
+{%- assign e = include.e -%}
+<div class="entry">
+  <p class="entry-head"><span class="step step-{{ e.step }}" title="{{ e.step_name }}">{{ e.step }}</span>
+    <b>{{ e.summary | escape }}</b></p>
+  {% if e.problem %}<p><span class="k">Problem</span> {{ e.problem | escape }}</p>{% endif %}
+  {% if e.root_cause %}<p><span class="k">Root cause</span> {{ e.root_cause | escape }}</p>{% endif %}
+  {% if e.did %}<p><span class="k">Did</span> {{ e.did | escape }}</p>{% endif %}
+  {% if e.result %}<p><span class="k">Result</span> {{ e.result | escape }}</p>{% endif %}
+  {% if e.next %}<p><span class="k">Next</span> {{ e.next | escape }}</p>{% endif %}
+  <p class="meta">{{ e.robot_name }} · {{ e.area }}{% if include.day_link %} · <a href="{{ '/notebook/' | append: e.date | append: '/' | relative_url }}">{{ e.date | date: "%b %-d" }}</a>{% endif %} · <a class="mono" href="{{ e.url }}">{{ e.short }}</a></p>
+</div>

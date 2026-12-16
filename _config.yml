@@ -8,3 +8,15 @@ markdown: kramdown
 exclude:
   - README.md
   - legacy
+collections:
+  notebook:
+    output: true
+    permalink: /notebook/:name/
+  mechanisms:
+    output: true
+    permalink: /notebook/mechanisms/:name/
+defaults:
+  - scope: { type: notebook }
+    values: { layout: notebook-day }
+  - scope: { type: mechanisms }
+    values: { layout: mechanism }
