@@ -31,4 +31,4 @@ Then open http://localhost:4000.
 
 ## The notebook
 
-`scripts/notebook_sync.py` turns the season repo's PARTY commits into `_data/notebook.json`, a page per day (`_notebook/`) and a page per robot mechanism (`_mechanisms/`). The **Notebook sync** action runs it every 4 hours (or run it from the Actions tab). It never overwrites a page that exists, so write the day's question, team, build notes and sign-off straight into `_notebook/YYYY-MM-DD.md`, and a mechanism's description into its `_mechanisms/` page.
+`scripts/notebook_sync.py` turns the season repo's PARTY commits, and the ShopTalk build notes a mentor published (ShopTalk notebook → "Publish to website"), into `_data/notebook.json`, a page per day (`_notebook/`) and a page per robot mechanism (`_mechanisms/`). The **Notebook sync** action runs it every 4 hours (or run it from the Actions tab). It never overwrites a page that exists, so write the day's question, team, build notes and sign-off straight into `_notebook/YYYY-MM-DD.md`, and a mechanism's description into its `_mechanisms/` page.

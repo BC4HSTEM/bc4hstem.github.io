@@ -31,12 +31,13 @@ layout: default
     {% endif %}
   {% endfor %}
 
+  {% assign written = content | strip %}
+  {% if written != "" %}
   <section class="build-notes">
-    <h2>Build notes</h2>
-    {% assign notes = content | strip %}
-    {% if notes != "" %}<div class="prose">{{ content }}</div>
-    {% else %}<p class="small">Build notes and photos from ShopTalk: coming soon.</p>{% endif %}
+    <h2>More from the team</h2>
+    <div class="prose">{{ content }}</div>
   </section>
+  {% endif %}
 
   <footer class="day-foot">
     <span>{% if page.signed %}Signed: {{ page.signed }}{% endif %}{% if page.checked %} · Checked: {{ page.checked }}{% endif %}</span>
