@@ -181,3 +181,20 @@ table.nb tr[hidden] { display: none; }
 .timeline { list-style: none; padding: 0; margin: 24px 0 0; border-left: 4px solid var(--leaf); }
 .timeline li { padding-left: 20px; }
 @media (max-width: 640px) { .party-row { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } }
+
+/* post helper */
+.post-grid { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 32px; margin-top: 32px; align-items: start; }
+.post-form { display: flex; flex-direction: column; gap: 14px; }
+.post-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+.post-form input, .post-form select, .post-form textarea, .post-out textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 10px 12px; border: 2px solid #D8CCB4; border-radius: 12px; background: var(--paper); color: var(--ink); width: 100%; }
+.checks { border: 2px solid var(--ink); border-radius: 16px; padding: 14px 18px; }
+.checks legend { font-weight: 700; padding: 0 6px; }
+.checks label { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; }
+.checks input { width: auto; }
+.post-out { display: flex; flex-direction: column; gap: 16px; }
+.post-out .card { margin: 0; }
+.post-out textarea { margin: 12px 0; resize: vertical; }
+button.btn { font: inherit; font-weight: 600; cursor: pointer; background: transparent; }
+button.btn.primary { background: var(--carrot-deep); }
+button.btn:disabled { cursor: not-allowed; }
+@media (max-width: 860px) { .post-grid { grid-template-columns: 1fr; } }
