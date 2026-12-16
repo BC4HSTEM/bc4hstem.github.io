@@ -198,3 +198,7 @@ button.btn { font: inherit; font-weight: 600; cursor: pointer; background: trans
 button.btn.primary { background: var(--carrot-deep); }
 button.btn:disabled { cursor: not-allowed; }
 @media (max-width: 860px) { .post-grid { grid-template-columns: 1fr; } }
+.entry.note { border-left: 6px solid var(--carrot); }
+.entry .said { font-size: 17px; }
+.photos { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.photos img { width: 200px; height: 150px; object-fit: cover; border-radius: 10px; }
