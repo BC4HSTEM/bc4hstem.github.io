@@ -1,0 +1,17 @@
+# Platforms the post helper writes for. Add the team's account links when they're ready ("url").
+# limit: the most characters a post can have; link: whether a link in the post is clickable.
+platforms:
+  - id: facebook
+    name: Facebook
+    limit: 2000
+    link: true
+  - id: instagram
+    name: Instagram
+    limit: 2200
+    link: false
+  - id: short
+    name: Short post (X, Threads, Bluesky)
+    limit: 280
+    link: true
+# Hashtags added to every post (Instagram gets all of them, short posts the first two).
+hashtags: ["#FIRSTTechChallenge", "#omgrobots", "#4H", "#STEM", "#BIOBUZZ", "#Partytimes"]

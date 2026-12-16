@@ -1,0 +1,109 @@
+---
+layout: default
+title: Post helper
+description: "Write one post about the team and get a version for each social media platform."
+---
+{%- assign recent = site.data.notebook.commits | where_exp: "e", "e.robot != 'shared'" -%}
+<section class="wrap" style="max-width:1100px">
+  <p class="eyebrow">Team tools</p>
+  <h1 class="h" style="font-size:clamp(44px,6vw,72px)">Post once, share everywhere</h1>
+  <p class="lede">Fill in what happened and get a ready post for each platform to copy. Nothing is posted from here: a person posts, after a mentor says OK.</p>
+
+  <div class="post-grid">
+    <form class="post-form" onsubmit="return false">
+      <label>Kind of post
+        <select id="kind">
+          <option value="build">Build night update</option>
+          <option value="event">Competition or scrimmage recap</option>
+          <option value="outreach">Outreach event</option>
+          <option value="award">Award</option>
+          <option value="thanks">Thank a sponsor or helper</option>
+        </select>
+      </label>
+      <label>Start from a notebook day (optional)
+        <select id="day"><option value="">Choose a day</option></select>
+        <span class="small" style="font-weight:400">It fills in what happened from the notebook. Then rewrite it in your own words.</span>
+      </label>
+      <label>What happened <textarea id="what" rows="4" placeholder="We got the turret to keep the launcher pointed at the HIVE while the robot drives."></textarea></label>
+      <label>When and where <input id="when" placeholder="Thursday build night, Martinsburg"></label>
+      <label>A number to share (optional) <input id="number" placeholder="3 of 4 shots scored from 54 inches"></label>
+      <label>Who to thank or tag (optional) <input id="thanks" placeholder="Sponsor or partner name"></label>
+      <label>Students (first names only, optional) <input id="names" placeholder="Ava, Sam"></label>
+      <label>Link <input id="link" value="{{ '/notebook/' | absolute_url }}"></label>
+      <fieldset class="checks">
+        <legend>Before anything is posted</legend>
+        <label><input type="checkbox" class="ok"> First names only, no schools or last names</label>
+        <label><input type="checkbox" class="ok"> Everyone in the photo is OK to be shown</label>
+        <label><input type="checkbox" class="ok"> A mentor has read it and said OK</label>
+      </fieldset>
+    </form>
+
+    <div class="post-out" id="out" aria-live="polite"></div>
+  </div>
+  <p class="small">Platforms and hashtags are in <code>_data/social.yml</code>. Our account links: coming soon.</p>
+</section>
+
+<script>
+(function () {
+  var platforms = {{ site.data.social.platforms | jsonify }};
+  var tags = {{ site.data.social.hashtags | jsonify }};
+  var days = {};
+  {{ recent | jsonify }}.forEach(function (e) { (days[e.date] = days[e.date] || []).push(e); });
+  var daySel = document.getElementById('day');
+  Object.keys(days).sort().reverse().forEach(function (d) {
+    var o = document.createElement('option'); o.value = d;
+    o.textContent = new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (' + days[d].length + ' entries)';
+    daySel.appendChild(o);
+  });
+  daySel.addEventListener('change', function () {
+    var list = days[daySel.value] || []; if (!list.length) return;
+    var bots = Array.from(new Set(list.map(function (e) { return e.robot_name; })));
+    document.getElementById('what').value = 'On ' + bots.join(' and ') + ': ' + list.slice(0, 3).map(function (e) { return e.summary; }).join('; ') + '.';
+    document.getElementById('link').value = '{{ "/notebook/" | absolute_url }}' + daySel.value + '/';
+    render();
+  });
+
+  var openers = {
+    build: 'Build night with the Partytime ^s! ', event: 'Match day for the Partytime ^s! ', outreach: 'The Partytime ^s were out in the community! ',
+    award: 'Proud carrots today! ', thanks: 'A big thank-you from the Partytime ^s! '
+  };
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function sentence(s) { s = s.trim(); return s && !/[.!?]$/.test(s) ? s + '.' : s; }
+  function build(p) {
+    var parts = [openers[v('kind')] + sentence(v('what'))];
+    if (v('number')) parts.push(sentence(v('number')));
+    if (v('names')) parts.push('Great work, ' + v('names') + '!');
+    if (v('thanks')) parts.push('Thank you, ' + v('thanks') + '!');
+    if (v('when') && p.id !== 'short') parts.push('📍 ' + v('when'));
+    var body = parts.join(' ');
+    if (p.id === 'facebook') body = parts.join('\n\n') + (v('link') ? '\n\nMore: ' + v('link') : '') + '\n\n' + tags.slice(0, 3).join(' ');
+    if (p.id === 'instagram') body = parts.join('\n\n') + (v('link') ? '\n\nMore at the link in our bio.' : '') + '\n\n' + tags.join(' ');
+    if (p.id === 'short') {
+      var tail = (v('link') ? ' ' + v('link') : '') + ' ' + tags.slice(0, 2).join(' ');
+      var room = p.limit - tail.length;
+      if (body.length > room) body = body.slice(0, room - 1).replace(/\s+\S*$/, '') + '…';
+      body += tail;
+    }
+    return body;
+  }
+  function render() {
+    var ready = Array.from(document.querySelectorAll('.ok')).every(function (c) { return c.checked; });
+    var out = document.getElementById('out'); out.innerHTML = '';
+    platforms.forEach(function (p) {
+      var text = v('what') ? build(p) : '';
+      var card = document.createElement('div'); card.className = 'card';
+      var over = text.length > p.limit;
+      card.innerHTML = '<h3>' + p.name + '</h3><p class="small">' + text.length + ' of ' + p.limit + ' characters' + (over ? ' · too long' : '') + '</p>';
+      var pre = document.createElement('textarea'); pre.rows = 8; pre.value = text || 'Fill in "What happened" to see this post.'; pre.readOnly = !text;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn' + (ready && text ? ' primary' : ' soon');
+      btn.disabled = !(ready && text);
+      btn.textContent = ready ? 'Copy' : 'Tick the three checks to copy';
+      btn.addEventListener('click', function () { navigator.clipboard.writeText(pre.value); btn.textContent = 'Copied'; });
+      card.appendChild(pre); card.appendChild(btn); out.appendChild(card);
+    });
+  }
+  document.querySelector('.post-form').addEventListener('input', render);
+  document.querySelector('.post-form').addEventListener('change', render);
+  render();
+})();
+</script>
