@@ -25,6 +25,24 @@
  "commits": [
   {
    "step": "R",
+   "area": "camera",
+   "summary": "Mentor Green's Camera class reports where our HIVE's CELL is",
+   "problem": "The simulator and FTC Dashboard can show what the webcam sees, but no robot code used the camera yet.",
+   "did": "Added mechanisms/Camera.java. It opens \"Webcam 1\" with the season's AprilTag library and finds the nearest CELL of our alliance's HIVE every loop: seesHive(), getRangeInches(), getBearingDegrees(), shown in telemetry. Settings are tunable in FTC Dashboard and Panels (decimation, how old a sighting may be, streaming). Robot builds it, RobotOpMode runs it and closes the webcam at stop, and BACK on gamepad 1 in TeleOp saves a picture for the notebook. A robot without a webcam still runs.",
+   "result": "The APK and the simulator build. In the simulator, from 48 in in front of the red lower CELL it reports 41 in (the lens sits 7 in ahead of center) and a bearing within 1°. The down CELL's tags were never seen. The picture saves.",
+   "next": "On the robot, compare the camera's range with the turret's \"Hive distance\", check the down CELL's tags on the real field, then decide whether the turret should aim from the camera.",
+   "sha": "4452de2a17687024ac02e126b2049e62511a9633",
+   "short": "4452de2",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/4452de2a17687024ac02e126b2049e62511a9633",
+   "robot": "mentors-green",
+   "robot_name": "Mentor Green Bot",
+   "step_name": "Rapid Prototype & Build",
+   "date": "2026-12-18",
+   "time": "11:57",
+   "kind": "commit"
+  },
+  {
+   "step": "R",
    "area": "lab",
    "summary": "FTC Dashboard shows what the simulator's webcam sees",
    "problem": "The simulator found the HIVE AprilTags, but FTC Dashboard's camera view stayed empty, so nobody could check where the camera pointed.",
