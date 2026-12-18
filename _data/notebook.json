@@ -24,6 +24,25 @@
  ],
  "commits": [
   {
+   "step": "Y",
+   "area": "teleop",
+   "summary": "TeleOp crashed when no auto had run first",
+   "problem": "in the simulator, Pedro: Command went back to INIT right after START unless an auto ran first.",
+   "root_cause": "a leftover setPose(getFinalAutoPose()) after the if/else replaced the fallback pose with null, and Pedro's localizer threw a NullPointerException on it.",
+   "did": "removed that line so the alliance start pose is used when no auto ran, and added telemetry saying which start pose was used.",
+   "result": "in the simulator, TeleOp runs past one minute with no auto first; before the fix it crashed at TeleOp1.java:35.",
+   "next": "check the start pose on the real robot.",
+   "sha": "3cd012618decf7fc5f87b038ab05304b007d2498",
+   "short": "3cd0126",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/3cd012618decf7fc5f87b038ab05304b007d2498",
+   "robot": "green",
+   "robot_name": "Green Bot",
+   "step_name": "Ask why! Reflect & Iterate",
+   "date": "2026-12-17",
+   "time": "23:49",
+   "kind": "commit"
+  },
+  {
    "step": "R",
    "area": "profile",
    "summary": "Mentor Green's camera is a Logitech C920",
