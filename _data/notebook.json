@@ -24,6 +24,24 @@
  ],
  "commits": [
   {
+   "step": "R",
+   "area": "docs",
+   "summary": "Windows students paste the PARTY template with clip, then reuse it from the clock",
+   "problem": "On the Windows dev computer the commit box stays empty in SourceTree, even though git has the template (checked with a no-commit git commit) and the repo was re-added.",
+   "did": "student-setup.md: a Windows row. SourceTree for Windows never fills in the template; run \"clip < docs/party-commit.txt\" in SourceTree's Terminal and paste with Ctrl+V; after one PARTY commit, the clock button by the commit box offers it again. Also the command that shows git's template without committing. The Mac row keeps the git config fix, with the Windows %cd% variant removed (SourceTree's Terminal on Windows is Git Bash, where $(pwd) works).",
+   "result": "Students on either computer have a way to start from the template.",
+   "next": "Print the template as a card for the dev computer.",
+   "sha": "39fa0983a2c17fdb812901864b08b5e579e76b71",
+   "short": "39fa098",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/39fa0983a2c17fdb812901864b08b5e579e76b71",
+   "robot": "shared",
+   "robot_name": "Shared",
+   "step_name": "Rapid Prototype & Build",
+   "date": "2026-12-19",
+   "time": "10:35",
+   "kind": "commit"
+  },
+  {
    "step": "Y",
    "area": "tooling",
    "summary": "the PARTY check gives tips instead of refusing commits",
