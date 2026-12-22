@@ -188,6 +188,24 @@
    "kind": "commit"
   },
   {
+   "step": "P",
+   "area": "teleop",
+   "summary": "added drive slow-mode as a test of the PARTY and ShopTalk process",
+   "problem": "Driver needs to cut speed in half quickly for positioning",
+   "did": "Added code to set left bumper and scale the robot speed by 0.4.",
+   "result": "Speed is cut.",
+   "next": "Tested in virtual robot, but also need to test with game controller on the robot. (This is just a test)",
+   "sha": "e22c7a73fb939100aca1374e878e6f740e032c43",
+   "short": "e22c7a7",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/e22c7a73fb939100aca1374e878e6f740e032c43",
+   "robot": "mentors-orange",
+   "robot_name": "Mentor Orange Bot",
+   "step_name": "Pinpoint the Problem",
+   "date": "2026-12-18",
+   "time": "10:47",
+   "kind": "commit"
+  },
+  {
    "step": "R",
    "area": "lab",
    "summary": "FTC Dashboard shows what the simulator's webcam sees",
