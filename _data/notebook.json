@@ -25,6 +25,24 @@
  "commits": [
   {
    "step": "R",
+   "area": "simulation",
+   "summary": "lab with upstream virtual_robot up to #130",
+   "problem": "upstream virtual_robot merged our BlinkinLook (#128), added Blinkin LEDs to several robot configs (#129) and fixed bugs (#130); our simulator didn't have them.",
+   "did": "point lab at 23990d8 (lab PR #34), whose virtual_robot fork now includes upstream 25ab6ce (fork PR #3).",
+   "result": "the lab's compile on 3 systems, its tests and its launch smoke test pass.",
+   "next": "sync main into the four bot branches.",
+   "sha": "75badee9d86b3ac149b76a0019aab3f76ebb3f55",
+   "short": "75badee",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/75badee9d86b3ac149b76a0019aab3f76ebb3f55",
+   "robot": "shared",
+   "robot_name": "Shared",
+   "step_name": "Rapid Prototype & Build",
+   "date": "2026-12-24",
+   "time": "13:31",
+   "kind": "commit"
+  },
+  {
+   "step": "R",
    "area": "quest",
    "summary": "tell the ShopTalk quest board what GitHub sees",
    "problem": "quest tasks on ShopTalk only moved when someone changed them by hand, and nothing pointed out a side quest going into a team branch before a mentor approved it.",
