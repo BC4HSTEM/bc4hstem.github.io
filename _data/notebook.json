@@ -25,6 +25,24 @@
  "commits": [
   {
    "step": "R",
+   "area": "quest",
+   "summary": "quest branches make themselves; Garrett helps mentors who don't code",
+   "problem": "A team quest's branch needed a mentor to run a git command first, so bots/mentors/orange/quest/intake-wheels never existed. And Garrett only coached students, though many of our mentors don't code.",
+   "did": "Quest branches workflow: every 15 minutes (or by hand) it asks ShopTalk which quest branches open challenges need and makes the missing ones from the robot's main, with the Actions token. Only bots/*/quest/* names. quest-coach gains section 6: help a mentor split a quest into tasks, find the files, understand a student's code in plain words, and ask good questions, still without writing students' code.",
+   "result": "The workflow YAML parses. It runs once ShopTalk PR #60 is deployed (it needs /api/ingest/quest-branches).",
+   "next": "Run it by hand after the deploy and check it reports intake-wheels as already there.",
+   "sha": "fe3865fd89b5c0508f493ed77b0eca2581512831",
+   "short": "fe3865f",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/fe3865fd89b5c0508f493ed77b0eca2581512831",
+   "robot": "shared",
+   "robot_name": "Shared",
+   "step_name": "Rapid Prototype & Build",
+   "date": "2026-12-25",
+   "time": "01:41",
+   "kind": "commit"
+  },
+  {
+   "step": "R",
    "area": "simulation",
    "summary": "lab with upstream virtual_robot up to #130",
    "problem": "upstream virtual_robot merged our BlinkinLook (#128), added Blinkin LEDs to several robot configs (#129) and fixed bugs (#130); our simulator didn't have them.",
