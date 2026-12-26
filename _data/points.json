@@ -1,6 +1,6 @@
 {
  "season": "2026-2027",
- "points": 822,
+ "points": 827,
  "bots": [
   {
    "robot": "mentors-green",
@@ -116,7 +116,7 @@
   },
   {
    "robot": "shared",
-   "points": 375,
+   "points": 380,
    "topics": [
     {
      "topic": "software",
@@ -132,7 +132,7 @@
     },
     {
      "topic": "general",
-     "points": 65
+     "points": 70
     }
    ]
   }

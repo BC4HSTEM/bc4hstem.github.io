@@ -24,6 +24,25 @@
  ],
  "commits": [
   {
+   "step": "Y",
+   "area": "repo",
+   "summary": "undo PR #257 on main; Mentor Orange task work belongs on its quest branch",
+   "problem": "PR #257 (Mentor Orange \"intake wheels: confirm hardware names match\") merged into main, so main carried Mentor Orange's robot code and every bot-branch sync conflicted.",
+   "root_cause": "the pull request's base was main instead of bots/mentors/orange/quest/intake-wheels.",
+   "did": "reverted the #257 merge on main (git revert -m 1 0bac4e2). #274 (commit GitHub usernames) stays.",
+   "result": "main has the shared code it had before #257, plus #274.",
+   "next": "sync main into the four bot branches; Mentor Orange keeps its own code. The task's work can go to its quest branch in a new pull request.",
+   "sha": "3415407e654e62a329728a15432406562b9196df",
+   "short": "3415407",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/3415407e654e62a329728a15432406562b9196df",
+   "robot": "shared",
+   "robot_name": "Shared",
+   "step_name": "Ask why! Reflect & Iterate",
+   "date": "2026-12-26",
+   "time": "01:47",
+   "kind": "commit"
+  },
+  {
    "step": "R",
    "area": "ci",
    "summary": "send each commit's GitHub username to ShopTalk",
