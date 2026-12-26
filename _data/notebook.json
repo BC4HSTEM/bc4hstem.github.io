@@ -25,6 +25,24 @@
  "commits": [
   {
    "step": "R",
+   "area": "ci",
+   "summary": "send each commit's GitHub username to ShopTalk",
+   "problem": "ShopTalk team points can only match a commit to a student by the git author name, and shared laptops often commit as BC4HSTEM.",
+   "did": "the shoptalk workflow now sends login: .author.username (the GitHub account GitHub matched to the commit email) with each commit.",
+   "result": "ShopTalk credits commits to the student whose GitHub username is on the roster; older ShopTalk versions ignore the extra field.",
+   "next": "sync to the four bot branches.",
+   "sha": "2fcbb2794cd18b02644b286d89c0473b0b65f419",
+   "short": "2fcbb27",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/2fcbb2794cd18b02644b286d89c0473b0b65f419",
+   "robot": "shared",
+   "robot_name": "Shared",
+   "step_name": "Rapid Prototype & Build",
+   "date": "2026-12-26",
+   "time": "01:03",
+   "kind": "commit"
+  },
+  {
+   "step": "R",
    "area": "docs",
    "summary": "check the sign-in apps are approved for BC4HSTEM before a student's first push",
    "problem": "Zion's first push failed with a 403 \"denied to zion-carrot\" although the account had write access: the organization had never approved Sourcetree for Windows as a sign-in app, and the onboarding guide didn't say to check.",

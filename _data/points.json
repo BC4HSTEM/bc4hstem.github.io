@@ -1,5 +1,140 @@
 {
  "season": "2026-2027",
- "points": 0,
- "bots": []
+ "points": 822,
+ "bots": [
+  {
+   "robot": "mentors-green",
+   "points": 205,
+   "topics": [
+    {
+     "topic": "launcher",
+     "points": 40
+    },
+    {
+     "topic": "turret",
+     "points": 35
+    },
+    {
+     "topic": "software",
+     "points": 30
+    },
+    {
+     "topic": "autonomous",
+     "points": 25
+    },
+    {
+     "topic": "leds",
+     "points": 15
+    },
+    {
+     "topic": "camera",
+     "points": 5
+    },
+    {
+     "topic": "intake",
+     "points": 5
+    },
+    {
+     "topic": "general",
+     "points": 50
+    }
+   ]
+  },
+  {
+   "robot": "green",
+   "points": 145,
+   "topics": [
+    {
+     "topic": "turret",
+     "points": 40
+    },
+    {
+     "topic": "software",
+     "points": 25
+    },
+    {
+     "topic": "drivetrain",
+     "points": 5
+    },
+    {
+     "topic": "launcher",
+     "points": 5
+    },
+    {
+     "topic": "general",
+     "points": 70
+    }
+   ]
+  },
+  {
+   "robot": "orange",
+   "points": 60,
+   "topics": [
+    {
+     "topic": "software",
+     "points": 30
+    },
+    {
+     "topic": "drivetrain",
+     "points": 10
+    },
+    {
+     "topic": "intake",
+     "points": 5
+    },
+    {
+     "topic": "launcher",
+     "points": 5
+    },
+    {
+     "topic": "general",
+     "points": 10
+    }
+   ]
+  },
+  {
+   "robot": "mentors-orange",
+   "points": 37,
+   "topics": [
+    {
+     "topic": "drivetrain",
+     "points": 15
+    },
+    {
+     "topic": "intake",
+     "points": 5
+    },
+    {
+     "topic": "software",
+     "points": 5
+    },
+    {
+     "topic": "general",
+     "points": 12
+    }
+   ]
+  },
+  {
+   "robot": "shared",
+   "points": 375,
+   "topics": [
+    {
+     "topic": "software",
+     "points": 300
+    },
+    {
+     "topic": "intake",
+     "points": 5
+    },
+    {
+     "topic": "launcher",
+     "points": 5
+    },
+    {
+     "topic": "general",
+     "points": 65
+    }
+   ]
+  }
+ ]
 }
