@@ -20,6 +20,21 @@ description: "The Partytime ^s 2026–27 engineering notebook: every PARTY step,
   </div>
 </section>
 
+{%- assign tp = site.data.points -%}
+{%- if tp and tp.bots.size > 0 %}
+<section class="wrap" style="padding-top:0">
+  <h2 class="h">Team points</h2>
+  <p class="lede">Every note, measurement, PARTY commit and quest earns the team points in ShopTalk: {{ tp.points }} so far this season. Here they are by robot and mechanism.</p>
+  <div class="stats">
+    {%- for b in tp.bots -%}
+    {%- assign rn = site.data.notebook.robots | where: "id", b.robot | first -%}
+    <div><p class="n">{{ b.points }}</p><p><strong>{{ rn.name | default: b.robot }}</strong></p>
+      <p>{% for t in b.topics limit: 4 %}{{ t.topic }} {{ t.points }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p></div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif %}
+
 <section class="wrap" style="padding-top:0">
   <div class="filters" data-filter="robot" role="group" aria-label="Filter by robot">
     <span class="label">Robot</span>

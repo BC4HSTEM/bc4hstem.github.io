@@ -18,6 +18,8 @@ from zoneinfo import ZoneInfo
 REPO_URL = "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz"
 # Build notes a mentor published in ShopTalk (only those are public). Photos come with them once photo storage is on.
 SHOPTALK_NOTES = "https://ftc-shoptalk.ftc14169alpha.workers.dev/api/public/notebook?season=2026-2027"
+# Team points: team and robot totals only, never names (ShopTalk docs/points.md).
+SHOPTALK_POINTS = "https://ftc-shoptalk.ftc14169alpha.workers.dev/api/public/points?season=2026-2027"
 TZ = ZoneInfo("America/New_York")
 ROBOTS = [  # (id, name, branch), in priority order
     ("green", "Green Bot", "origin/bots/green/main"),
@@ -97,6 +99,23 @@ def build_notes(previous):
     return notes
 
 
+def build_points(data_file):
+    """Team points from ShopTalk into _data/points.json. If ShopTalk can't be reached, keep the last file."""
+    try:
+        req = urllib.request.Request(SHOPTALK_POINTS, headers={"User-Agent": "partytime-site-notebook-sync"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+    except Exception as e:  # noqa: BLE001: a sync should never fail because ShopTalk is down
+        print(f"ShopTalk points not updated ({e})")
+        return
+    bots = [{"robot": b["robotId"] or SHARED[0], "points": b["points"],
+             "topics": [{"topic": t["topic"] or "general", "points": t["points"]} for t in b["topics"]]}
+            for b in data.get("bots", [])]
+    with open(data_file, "w") as f:
+        json.dump({"season": data.get("season"), "points": data.get("points", 0), "bots": bots}, f, indent=1)
+        f.write("\n")
+
+
 def stub(path, text):
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -138,6 +157,8 @@ def main():
         json.dump({"source": REPO_URL, "robots": [{"id": r[0], "name": r[1]} for r in ROBOTS] + [{"id": SHARED[0], "name": SHARED[1]}],
                    "commits": entries}, f, indent=1, ensure_ascii=False)
         f.write("\n")
+
+    build_points(os.path.join(site, "_data", "points.json"))
 
     names = {r[0]: r[1] for r in ROBOTS}
     new_days = new_mechs = 0

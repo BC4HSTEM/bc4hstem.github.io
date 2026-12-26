@@ -22,7 +22,7 @@ jobs:
       - run: python3 scripts/notebook_sync.py season
       - name: Commit if anything changed
         run: |
-          git add _data/notebook.json _notebook _mechanisms
+          git add _data/notebook.json _data/points.json _notebook _mechanisms
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
