@@ -1,6 +1,6 @@
 {
  "season": "2026-2027",
- "points": 827,
+ "points": 867,
  "bots": [
   {
    "robot": "mentors-green",
@@ -42,15 +42,19 @@
   },
   {
    "robot": "green",
-   "points": 145,
+   "points": 185,
    "topics": [
     {
      "topic": "turret",
-     "points": 40
+     "points": 65
     },
     {
      "topic": "software",
      "points": 25
+    },
+    {
+     "topic": "pusher",
+     "points": 15
     },
     {
      "topic": "drivetrain",
