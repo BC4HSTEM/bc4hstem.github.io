@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{%- comment -%} One of the program's other ShopTalk teams (FLL and more): page.team = its id in _data/teams.json. {%- endcomment -%}
+{%- assign t = site.data.teams.teams | where: "id", page.team | first -%}
+{%- if t -%}
+{%- assign primary = t.colors.primary | default: "#4DB583" -%}
+{%- assign accent = t.colors.accent | default: "#F9A773" -%}
+{%- assign fll = false -%}{%- if t.program == "FLL" -%}{%- assign fll = true -%}{%- endif -%}
+{%- assign notes = t.notes -%}
+{%- assign days = notes | map: "date" | uniq -%}
+<section class="wrap team-head" style="--team: {{ primary }}; --team-accent: {{ accent }}">
+  <p class="pen dateline">{{ site.data.teams.season | replace: "-", "–" }}{% if fll %} BIOGLOW · FIRST LEGO League Challenge{% else %} · {{ t.program }}{% endif %}</p>
+  <div class="team-title">
+    {% if t.logo %}<img class="team-logo" src="{{ t.logo }}" alt="{{ t.name | escape }} logo" width="96" height="96">{% endif %}
+    <h1 class="h" style="font-size:clamp(40px,6vw,76px)">{{ t.name | escape }}</h1>
+  </div>
+  <p class="lede">{% if t.number %}Team #{{ t.number }}, one{% else %}One{% endif %} of the Berkeley County Walker Bots 4-H STEM teams in Martinsburg, West Virginia. These are the notes the team wrote in ShopTalk and a coach published.</p>
+  <div class="stats">
+    <div><p class="n">{{ notes.size }}</p><p>notes</p></div>
+    <div><p class="n">{{ days.size }}</p><p>days</p></div>
+    <div><p class="n">{{ t.points }}</p><p>team points</p></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  {% if notes.size == 0 %}
+  <p class="lede">No published notes yet. They appear here once a coach publishes them in ShopTalk.</p>
+  {% endif %}
+  {% for day in days %}
+  <h2 class="h team-day">{{ day | date: "%B %-d, %Y" }}</h2>
+  {% assign today = notes | where: "date", day %}
+  {% for e in today %}
+  <div class="entry note team-note">
+    <p class="entry-head"><span class="step step-{{ e.step }}" title="{{ e.step_name }}">{{ e.step }}</span>
+      <b>{{ e.robot_name | escape }}{% if e.area != "general" %} · {{ e.area | escape }}{% endif %}</b>
+      {% if fll and e.rubric != "" %}<span class="rubric" title="FLL judging rubric: {{ e.judged }}">{{ e.judged }} · {{ e.rubric }}</span>{% endif %}</p>
+    {% if e.text %}<p class="said">{{ e.text | escape | newline_to_br }}</p>{% endif %}
+    {% for p in e.party %}<p><span class="k">{{ p.name | escape }}</span> {{ p.text | escape }}</p>{% endfor %}
+    {% if e.missions.size > 0 %}<p class="missions">{% for m in e.missions %}<span>{{ m.code | default: m | escape }}{% if m.name %} {{ m.name | escape }}{% endif %}</span>{% endfor %}</p>{% endif %}
+    {% if e.photos.size > 0 %}<div class="photos">{% for src in e.photos %}<a href="{{ src }}"><img src="{{ src }}" alt="Photo from {{ e.by | escape }}'s note" loading="lazy"></a>{% endfor %}</div>{% endif %}
+    <p class="meta">{{ e.track | default: "build" | capitalize }} note from {{ e.by | escape }}{% if e.checked_by %} · checked by {{ e.checked_by | escape }}{% endif %}</p>
+  </div>
+  {% endfor %}
+  {% endfor %}
+</section>
+
+{% if fll %}
+<section class="sand">
+  <div class="wrap cards" style="margin-top:0">
+    <div class="card"><h3>PARTY and the judging rubric</h3><p>Every note is one PARTY step. P is Identify, A is Design, R is Create, T is Iterate, and Y is Iterate and Communicate: the rows judges score on the FLL Challenge rubrics.</p></div>
+    <div class="card"><h3>Robot Design, Innovation Project, Core Values</h3><p>Each ShopTalk notebook belongs to one judged area, shown on every note.</p></div>
+    <div class="card"><h3>First names only</h3><p>Students write their own notes. Only notes a coach published appear here, with first names only.</p></div>
+  </div>
+</section>
+{% endif %}
+{%- else -%}
+<section class="wrap"><h1 class="h">Team not found</h1><p class="lede"><a href="{{ '/teams/' | relative_url }}">See all our teams</a>.</p></section>
+{%- endif -%}
