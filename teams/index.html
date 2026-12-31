@@ -1,0 +1,21 @@
+---
+layout: default
+title: Our teams
+description: "The Berkeley County Walker Bots 4-H STEM teams: one FIRST Tech Challenge team and our FIRST LEGO League Challenge teams."
+---
+<section class="wrap">
+  <p class="pen dateline">Berkeley County Walker Bots 4-H STEM</p>
+  <h1 class="h" style="font-size:clamp(44px,6vw,80px)">Our teams</h1>
+  <p class="lede">One FIRST Tech Challenge team and several FIRST LEGO League Challenge teams, all keeping their notebooks in ShopTalk.</p>
+  <div class="cards">
+    <a class="card team-card" href="{{ '/notebook/' | relative_url }}" style="--team: #4DB583">
+      <p class="tag">FTC · #14169</p><h3>Partytime ^s</h3>
+      <p>Our FIRST Tech Challenge team, with {{ site.data.notebook.commits.size }} notebook entries this season.</p></a>
+    {% for t in site.data.teams.teams %}
+    <a class="card team-card" href="{{ '/teams/' | append: t.id | append: '/' | relative_url }}" style="--team: {{ t.colors.primary | default: '#4DB583' }}">
+      {% if t.logo %}<img class="team-logo" src="{{ t.logo }}" alt="" width="56" height="56">{% endif %}
+      <p class="tag">{{ t.program }}{% if t.number %} · #{{ t.number }}{% endif %}</p><h3>{{ t.name | escape }}</h3>
+      <p>{{ t.notes.size }} published note{% if t.notes.size != 1 %}s{% endif %} · {{ t.points }} team points</p></a>
+    {% endfor %}
+  </div>
+</section>
