@@ -1,4 +1,31 @@
 {
  "season": "2026-2027",
- "teams": []
+ "teams": [
+  {
+   "id": "lego-immersion",
+   "name": "LEGO Immersion",
+   "number": null,
+   "program": "FLL",
+   "colors": {
+    "primary": "#4DB583",
+    "accent": "#F9A773"
+   },
+   "logo": null,
+   "points": 0,
+   "notes": []
+  },
+  {
+   "id": "lego-league-ladies",
+   "name": "LEGO League Ladies",
+   "number": null,
+   "program": "FLL",
+   "colors": {
+    "primary": "#4DB583",
+    "accent": "#F9A773"
+   },
+   "logo": null,
+   "points": 0,
+   "notes": []
+  }
+ ]
 }
