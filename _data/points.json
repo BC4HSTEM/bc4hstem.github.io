@@ -1,22 +1,22 @@
 {
  "season": "2026-2027",
- "points": 867,
+ "points": 884,
  "bots": [
   {
    "robot": "mentors-green",
-   "points": 205,
+   "points": 210,
    "topics": [
     {
      "topic": "launcher",
      "points": 40
     },
     {
-     "topic": "turret",
+     "topic": "software",
      "points": 35
     },
     {
-     "topic": "software",
-     "points": 30
+     "topic": "turret",
+     "points": 35
     },
     {
      "topic": "autonomous",
@@ -42,7 +42,7 @@
   },
   {
    "robot": "green",
-   "points": 185,
+   "points": 190,
    "topics": [
     {
      "topic": "turret",
@@ -66,13 +66,13 @@
     },
     {
      "topic": "general",
-     "points": 70
+     "points": 75
     }
    ]
   },
   {
    "robot": "orange",
-   "points": 60,
+   "points": 62,
    "topics": [
     {
      "topic": "software",
@@ -92,7 +92,7 @@
     },
     {
      "topic": "general",
-     "points": 10
+     "points": 12
     }
    ]
   },
@@ -120,11 +120,11 @@
   },
   {
    "robot": "shared",
-   "points": 380,
+   "points": 385,
    "topics": [
     {
      "topic": "software",
-     "points": 300
+     "points": 305
     },
     {
      "topic": "intake",

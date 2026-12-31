@@ -25,6 +25,25 @@
  "commits": [
   {
    "step": "Y",
+   "area": "simulation",
+   "summary": "bring in the lab fix so a closed simulator stops running",
+   "problem": "On Windows a closed simulator kept running, and a new one would not start until it was ended in Task Manager.",
+   "root_cause": "background threads (FTC Dashboard, Panels, timers) kept Java alive after the window closed.",
+   "did": "moved the lab to lab #42, where the simulator, Workbench and Garrett exit when their window closes.",
+   "result": "the lab's CI now checks on Linux and Windows that the simulator ends after its window closes.",
+   "next": "sync to the four bot branches.",
+   "sha": "fe0c765e77d5e09c5140887078cb4a22e83f1deb",
+   "short": "fe0c765",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/fe0c765e77d5e09c5140887078cb4a22e83f1deb",
+   "robot": "shared",
+   "robot_name": "Shared",
+   "step_name": "Ask why! Reflect & Iterate",
+   "date": "2026-12-30",
+   "time": "20:27",
+   "kind": "commit"
+  },
+  {
+   "step": "Y",
    "area": "repo",
    "summary": "undo PR #257 on main; Mentor Orange task work belongs on its quest branch",
    "problem": "PR #257 (Mentor Orange \"intake wheels: confirm hardware names match\") merged into main, so main carried Mentor Orange's robot code and every bot-branch sync conflicted.",
@@ -493,6 +512,24 @@
    "step_name": "Rapid Prototype & Build",
    "date": "2026-12-21",
    "time": "19:46",
+   "kind": "commit"
+  },
+  {
+   "step": "P",
+   "area": "workbench",
+   "summary": "added new motor types",
+   "problem": "",
+   "did": "updated and build sync'd the new motor types",
+   "result": "",
+   "next": "",
+   "sha": "132d2e83c15c8187262205254f5431773bf1f266",
+   "short": "132d2e8",
+   "url": "https://github.com/BC4HSTEM/bc4hstem-2026-2027-biobuzz/commit/132d2e83c15c8187262205254f5431773bf1f266",
+   "robot": "mentors-green",
+   "robot_name": "Mentor Green Bot",
+   "step_name": "Pinpoint the Problem",
+   "date": "2026-12-21",
+   "time": "19:17",
    "kind": "commit"
   },
   {
