@@ -10,7 +10,7 @@
     "primary": "#4DB583",
     "accent": "#F9A773"
    },
-   "logo": null,
+   "logo": "https://ftc-shoptalk.ftc14169alpha.workers.dev/api/teams/lego-immersion/logo?v=logo.png",
    "points": 0,
    "notes": []
   },
@@ -23,7 +23,7 @@
     "primary": "#4DB583",
     "accent": "#F9A773"
    },
-   "logo": null,
+   "logo": "https://ftc-shoptalk.ftc14169alpha.workers.dev/api/teams/lego-league-ladies/logo?v=logo.png",
    "points": 0,
    "notes": []
   }

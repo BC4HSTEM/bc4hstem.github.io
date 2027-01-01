@@ -1,7 +1,37 @@
 {
  "season": "2026-2027",
- "points": 884,
+ "points": 919,
  "bots": [
+  {
+   "robot": "green",
+   "points": 225,
+   "topics": [
+    {
+     "topic": "turret",
+     "points": 65
+    },
+    {
+     "topic": "software",
+     "points": 25
+    },
+    {
+     "topic": "pusher",
+     "points": 15
+    },
+    {
+     "topic": "drivetrain",
+     "points": 5
+    },
+    {
+     "topic": "launcher",
+     "points": 5
+    },
+    {
+     "topic": "general",
+     "points": 110
+    }
+   ]
+  },
   {
    "robot": "mentors-green",
    "points": 210,
@@ -37,36 +67,6 @@
     {
      "topic": "general",
      "points": 50
-    }
-   ]
-  },
-  {
-   "robot": "green",
-   "points": 190,
-   "topics": [
-    {
-     "topic": "turret",
-     "points": 65
-    },
-    {
-     "topic": "software",
-     "points": 25
-    },
-    {
-     "topic": "pusher",
-     "points": 15
-    },
-    {
-     "topic": "drivetrain",
-     "points": 5
-    },
-    {
-     "topic": "launcher",
-     "points": 5
-    },
-    {
-     "topic": "general",
-     "points": 75
     }
    ]
   },
